@@ -66,7 +66,7 @@ body{background:radial-gradient(circle at 50% 0,#173c6b 0,#071426 54%,#050d1a 10
         <div class="stat"><span>REQUEST OPEN</span><b>—</b><i>Menunggu koneksi data</i></div>
         <div class="stat"><span>OUTSTANDING RSV</span><b>—</b><i>Menunggu koneksi data</i></div>
       </div></section>
-      <p class="notice">PROTOTIPE DESAIN — angka dan menu belum mengambil data asli RPS.</p>
+      <p class="notice">Pilih menu untuk masuk ke sistem RPS_WebMonitoring. Login, hak akses, data, dan proses tetap mengikuti aplikasi RPS yang aktif.</p>
     </section>
     <section class="view" id="monitoring"><div class="section-head"><h2>MONITORING</h2><small>RPS</small></div><div class="panel"><div class="panel-title"><strong>Monitoring GIP212</strong><span>Data menyusul</span></div><p>Halaman monitoring akan menampilkan ringkasan, pencarian, filter, dan detail data setelah backend RPS dihubungkan.</p></div></section>
     <section class="view" id="request"><div class="section-head"><h2>REQUEST SUPPLY</h2><small>RPS</small></div><div class="panel"><strong>Form Request Parts Supply</strong><p>Form dan riwayat request akan mengikuti alur RPS yang sudah berjalan.</p></div></section>
@@ -92,7 +92,7 @@ body{background:radial-gradient(circle at 50% 0,#173c6b 0,#071426 54%,#050d1a 10
 <script>
 function switchView(btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(btn.dataset.view).classList.add('active');document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2100);}
-function openModule(name){showToast(name+' — integrasi data menyusul');}
+function openModule(name){if(window.RPSAndroid&&typeof window.RPSAndroid.openRps==='function'){window.RPSAndroid.openRps(name);}else{showToast('Buka aplikasi RPS untuk mengakses '+name);}}
 </script>
 </body>
 </html>
