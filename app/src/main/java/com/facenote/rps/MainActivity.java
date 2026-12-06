@@ -17,7 +17,7 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private static final String RPS_URL = "https://script.google.com/macros/s/AKfycbyXt9eK6yZRuWRQQ5OE9s9nPCuC7dUY2RtnAKZToXpzZu4wL6RKjrIyWEmXSftA4-pGAg/exec";
-    private static final String HOME_URL = "file:///android_asset/index.html";
+    private static final String ANDROID_URL = RPS_URL + "?page=android";
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
     private WebView webView;
@@ -78,7 +78,7 @@ public class MainActivity extends Activity {
 
         setContentView(webView);
         if (savedInstanceState == null) {
-            webView.loadUrl(HOME_URL);
+            webView.loadUrl(ANDROID_URL);
         } else {
             isRpsOpen = savedInstanceState.getBoolean("isRpsOpen", false);
             webView.restoreState(savedInstanceState);
@@ -89,10 +89,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openRps(String moduleName) {
             runOnUiThread(() -> {
-                isRpsOpen = true;
-                Toast.makeText(MainActivity.this, "Membuka sistem RPS: " + moduleName,
-                        Toast.LENGTH_SHORT).show();
-                webView.loadUrl(RPS_URL);
+                Toast.makeText(MainActivity.this, "Modul " + moduleName +
+                        " tersedia pada dashboard Android RPS.", Toast.LENGTH_SHORT).show();
             });
         }
     }
@@ -118,9 +116,6 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
-        } else if (isRpsOpen && webView != null) {
-            isRpsOpen = false;
-            webView.loadUrl(HOME_URL);
         } else {
             super.onBackPressed();
         }
