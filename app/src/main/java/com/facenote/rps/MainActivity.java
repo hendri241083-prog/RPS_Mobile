@@ -11,18 +11,14 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.webkit.JavascriptInterface;
 import android.graphics.Color;
-import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String RPS_URL = "https://script.google.com/macros/s/AKfycbyXt9eK6yZRuWRQQ5OE9s9nPCuC7dUY2RtnAKZToXpzZu4wL6RKjrIyWEmXSftA4-pGAg/exec";
-    private static final String ANDROID_URL = RPS_URL + "?page=android";
+    private static final String UT_PARTS_URL = "https://script.google.com/macros/s/AKfycbxBXfE83NYYDtW0DA08e5aNVDx0YxRdkI7WuwosRIj38TKZEcD5lxRbpX3H5i0jb4Yt2w/exec";
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
-    private boolean isRpsOpen = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +27,7 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(5, 13, 26));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.rgb(7, 20, 38));
+        webView.setBackgroundColor(Color.WHITE);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -52,13 +48,13 @@ public class MainActivity extends Activity {
         cookieManager.setAcceptCookie(true);
         cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-        webView.addJavascriptInterface(new RpsBridge(), "RPSAndroid");
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return false;
             }
         });
+
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
@@ -78,20 +74,9 @@ public class MainActivity extends Activity {
 
         setContentView(webView);
         if (savedInstanceState == null) {
-            webView.loadUrl(ANDROID_URL);
+            webView.loadUrl(UT_PARTS_URL);
         } else {
-            isRpsOpen = savedInstanceState.getBoolean("isRpsOpen", false);
             webView.restoreState(savedInstanceState);
-        }
-    }
-
-    private class RpsBridge {
-        @JavascriptInterface
-        public void openRps(String moduleName) {
-            runOnUiThread(() -> {
-                Toast.makeText(MainActivity.this, "Modul " + moduleName +
-                        " tersedia pada dashboard Android RPS.", Toast.LENGTH_SHORT).show();
-            });
         }
     }
 
@@ -108,7 +93,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         if (webView != null) webView.saveState(outState);
-        outState.putBoolean("isRpsOpen", isRpsOpen);
         super.onSaveInstanceState(outState);
     }
 
